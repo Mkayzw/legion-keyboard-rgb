@@ -1,0 +1,10 @@
+__pycache__/
+*.bin
+keyboard_rgb.json
+.venv/
+.webview/
+build/
+dist/
+*.spec
+my_looks.json
+*.tmp
