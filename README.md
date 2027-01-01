@@ -18,11 +18,11 @@ Key presses are turned into a zone number straight away. Which key it was is nev
 
 ## The repair
 
-The backlight was dead and the controller showed up as `048D:89DB` "ITE Upgrade Mode". One flash bit had flipped from 0 to 1, so the firmware failed its checksum at startup.
+The backlight was dead and the controller showed up as `048D:89DB` "ITE Upgrade Mode". One flash bit had flipped from 0 to 1, so the firmware failed its checksum at startup. **[REPAIR.md](REPAIR.md) has the full story**, including how to check for the same fault.
 
 - `read_kbd_chip.py dump` reads the chip. It can only send the read command.
 - The checksum was too high by `0x20`. Comparing with Lenovo's firmware for a sister model showed the byte at `0x9611` was `21` instead of `01`.
-- `repair_kbd_chip.py` rewrote that one 1 KiB block. `python repair_kbd_chip.py test` runs it against a simulated chip.
+- `repair_kbd_chip.py` rewrote that one 1 KiB block. It was tested on a simulated chip first. Both its `test` and `write` modes need the original firmware dump, so they won't run from a fresh download.
 
 **Do not run `repair_kbd_chip.py write` on another laptop.** It is made for one exact dump and refuses anything else. A different flipped bit needs its own diagnosis, and a wrong write can kill the controller. No warranty.
 
